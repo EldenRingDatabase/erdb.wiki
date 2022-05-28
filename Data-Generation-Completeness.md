@@ -7,6 +7,12 @@ This page overviews what kind of data is generated for each object and its limit
 🔴 not generated \
 🔵 not part of the game
 
+### Contents
+* [Armor](#armor)
+* [Spirit Ashes](#spirit-ashes)
+* [Talismans](#talismans)
+* [Effects](#effects)
+
 ***
 
 # Armor
@@ -29,6 +35,49 @@ This page overviews what kind of data is generated for each object and its limit
 🟢 | weight
 🟢 | absorptions
 🟢 | resistances
-🟡 | effects | see limits of [Effect](#Effect) generator
+🟡 | effects | see limits of [Effect](#effects) generator
 
-# Effect
+# Spirit Ashes
+
+|   | field | note |
+| - | ----- | ---- |
+🟢 | full_hex_id
+🟢 | id
+🟢 | name
+🟢 | summary
+🟢 | description
+🟢 | is_tradable
+🟢 | price_sold
+🟢 | max_held
+🟢 | max_stored
+🔴 | locations
+🔵 | remarks
+🟢 | summon_name
+🟢 | fp_cost
+🟢 | hp_cost
+🟢 | rarity
+🟠 | summon_quantity | hardcoded per Spirit Ash
+🔵 | abilities
+🟢 | upgrade_material
+🟢 | upgrade_costs
+
+# Talismans
+
+|   | field | note |
+| - | ----- | ---- |
+🟢 | full_hex_id
+🟢 | id
+🟢 | name
+🟢 | summary
+🟢 | description
+🟢 | is_tradable
+🟢 | price_sold
+🟠 | max_held | hardcoded 999 for all talismans
+🟠 | max_stored | hardcoded 999 for all talismans
+🔴 | locations
+🔵 | remarks
+🟢 | weight
+🟡 | effects | see limits of [Effect](#effects) generator
+🟢 | conflicts
+
+# Effects
