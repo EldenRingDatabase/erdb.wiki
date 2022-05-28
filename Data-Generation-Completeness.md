@@ -17,8 +17,8 @@ This page overviews what kind of data is generated for each object and its limit
 
 # Armor
 
-|   | field | note |
-| - | ----- | ---- |
+|   | field | notes |
+| - | ----- | ----- |
 🟢 | full_hex_id
 🟢 | id
 🟢 | name
@@ -39,8 +39,8 @@ This page overviews what kind of data is generated for each object and its limit
 
 # Spirit Ashes
 
-|   | field | note |
-| - | ----- | ---- |
+|   | field | notes |
+| - | ----- | ----- |
 🟢 | full_hex_id
 🟢 | id
 🟢 | name
@@ -63,8 +63,8 @@ This page overviews what kind of data is generated for each object and its limit
 
 # Talismans
 
-|   | field | note |
-| - | ----- | ---- |
+|   | field | notes |
+| - | ----- | ----- |
 🟢 | full_hex_id
 🟢 | id
 🟢 | name
@@ -81,3 +81,17 @@ This page overviews what kind of data is generated for each object and its limit
 🟢 | conflicts
 
 # Effects
+
+Effects are a part of [Armor](#armor), [Talismans](#talismans), Goods, Magic and Weapons. They are generated using the same mechanism.
+
+Some effects IDs or means of retrieving them are hardcoded with specific rules, documented in [this file](https://github.com/EldenRingDatabase/erdb/blob/master/scripts/sp_effect_parser/hardcoded_effects.py).
+
+|   | field | notes |
+| - | ----- | ----- |
+🟠 | attribute | hardcoded per [field of SpEffect](https://github.com/EldenRingDatabase/erdb/blob/master/scripts/sp_effect_parser/attribute_fields.py)
+🟢 | conditions
+🟢 | tick_interval
+🟠 | model | hardcoded per [field of SpEffect](https://github.com/EldenRingDatabase/erdb/blob/master/scripts/sp_effect_parser/attribute_fields.py)
+🟡 | type | inferred from "model" and "value"
+🟢 | value
+🟢 | value_pvp
