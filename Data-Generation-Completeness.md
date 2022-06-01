@@ -9,6 +9,7 @@ This page overviews what kind of data is generated for each object and its limit
 
 ### Contents
 * [Armor](#armor)
+* [Ashes of War](#ashes-of-war)
 * [Spirit Ashes](#spirit-ashes)
 * [Talismans](#talismans)
 * [Effects](#effects)
@@ -36,6 +37,26 @@ This page overviews what kind of data is generated for each object and its limit
 🟢 | absorptions
 🟢 | resistances
 🟡 | effects | see limits of [Effect](#effects) generator
+
+# Ashes of War
+
+|   | field | notes |
+| - | ----- | ----- |
+🟢 | full_hex_id
+🟢 | id
+🟢 | name
+🟢 | summary | not displayed in-game, but present in files for most armor pieces
+🟢 | description
+🟢 | is_tradable
+🟢 | price_sold
+🟠 | max_held | hardcoded 999 for all ashes of war
+🟠 | max_stored | hardcoded 999 for all ashes of war
+🔴 | locations
+🔵 | remarks
+🟢 | classes
+🟢 | default_affinity
+🟢 | affinities
+🟢 | skill_id
 
 # Spirit Ashes
 
