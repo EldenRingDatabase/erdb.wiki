@@ -1,0 +1,52 @@
+# Preamble
+
+## What this article is for (pls read)
+
+This article goes though the process of calculating Elden Ring attack values using **ERDB data**. [ERDB](https://github.com/EldenRingDatabase/erdb) collects files extracted from the game and outputs JSONs with a **different** layout than original, modeled specifically to be easily parsable by whatever is reading them.
+
+Because of this, the terminology is completely different than what is found in the game files ("scaling/strength field inside armaments.json" instead of "correctStrength field inside EquipParamWeapon"). Having said that, **I will try to use both terminologies whenever I can be concise about it, so this article can be followed in either case**.
+
+## If you prefer to read code
+
+I have written a reference attack power and status effect calculator in Python you can find [here](https://github.com/EldenRingDatabase/erdb/blob/master/scripts/attack_power.py). It's commentated whenever new concepts are introduced so it should be easy to follow, but let me know otherwise. You can use it as reference to port the algorithm to your program and skip this article.
+
+The script's API is used like this:
+```python
+from attack_power import Attributes, ArmamentCalculator, CalculatorData
+
+player_attribs = Attributes.from_string("40,40,15,15,7")                   # strength, dexterity, intelligence, faith, arcane
+calc_data      = CalculatorData.create(pathlib.Path("/path/to/erdb_data")) # object storing all data needed for calculations
+armament_calc  = ArmamentCalculator(calc_data, "Claymore", "Heavy", "25")  # object caching relevant data for weapon/affinity/level
+
+attack_power = armament_calc.attack_power(player_attribs)
+physical     = attack_power.physical                                       # can be accessed individually...
+print(f"Physical: {physical.base} +{physical.scaling} ({physical.total})")
+
+armament_calc.set_affinity("Blood", calc_data)                             # change some property, relevant data gets re-cached
+
+for effect, value in armament_calc.status_effects(player_attribs).items(): # ... or can be accessed while iterating
+    print(f"{effect}: {value.base} +{value.scaling} ({value.total})")
+```
+
+# Let's start
+
+This article will in part be a documentation of the reference calculator I wrote [here](https://github.com/EldenRingDatabase/erdb/blob/master/scripts/attack_power.py). I will write formulas as well as show relevant Python snippets related to them.
+
+We will focus on calculating damages of every attack type and build up of every status effect, if the armament has any. Furthermore, every damage we calculate will be composed of two values: base damage and the added scaling. They are shown separate in-game, so let's have them split as well. The total AR will be the sum of base and added scaling values of every attack type.
+
+# Requirements
+
+### Data requirements
+
+| required table | game counterpart | actual data needed |
+| -------------- | ---------------- | ------------------ |
+`armaments.json` | `EquipParamWeapon` | <ul><li>requirements (per weapon)</li><li>base damage (per affinity)</li><li>base scaling (per affinity)</li><li>reinforcement type for `reinforcements.json` (per affinity)</li><li>ID to `correction-graph.json` (per affinity)</li><li>ID to `correction-attack.json` (per weapon)</li><li>status effects (per affinity)</li><li>[ERDB only] upgraded value of a specific status effect (per level)</li></ul>
+`reinforcements.json` | `ReinforceParamWeapon` | <ul><li>damage multiplier (per level)</li><li>scaling multiplier (per level)</li><li>[Params only] `SpEffectParam` offset for status effect upgrade (per level)</li></ul>
+`correction-graph.json` | `CalcCorrectGraph` | <ul><li>scaling multiplier for an attack type per player attribute value (for each attribute)</li><li>scaling multiplier for a status effect per player arcane value (only for status effects that scale: poison, bleed, sleep, madness)</li></ul>
+`correction-attack.json` | `AttackElementCorrectParam` | <ul><li>"correction" boolean (ex. `isFaithCorrect_byFire`) specifying whether an attribute can scale an attack type (usually `true`)</li><li>"ratio" multiplier (ex. `InfluenceFaithCorrectRate_byFire`) specifying how impactful the scaling is (usually `1.0`)</li><li>"override" multiplier (ex. `overwriteFaithCorrectRate_byFire`) which overrides the base scaling of the armament (usually `-1` [Params], not defined [ERDB])</li></ul>
+
+> **NOTE:** `CalcCorrectGraph` defines different coefficients for how multipliers are calculated for player attribute value within certain thresholds. It is commonly converted to a form called `CalcCorrectGraphEz` where these coefficients and thresholds are turned into what resembles an actual graph, where every attribute value (from 0 to 150) is mapped to their respective multipliers. This way we don't need to do any calculations but only supply the attribute value. `correction-graph.json` assumes the `CalcCorrectGraphEz` form. If you are curious about the conversion algorithm you can check it out in [Python](https://github.com/EldenRingDatabase/erdb/blob/077635b2707b5202e5c2b94fc984d8312a8ea1f9/scripts/generate_correction_graph.py#L7) or [C#](https://github.com/kingborehaha/CalcCorrectGraph-Calculation-Tool/blob/0f8d254c322eaeb9f091641920e2cb8faf6fa6d5/Form1.cs#L58).
+
+> **NOTE:** `AttackElementCorrectParam` is not used for status effects.
+
+### Input requirements
