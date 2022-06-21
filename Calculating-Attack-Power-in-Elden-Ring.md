@@ -67,15 +67,15 @@ Having all that we can begin the calculations.
 
 # Calculating Attack Power
 
-### Attack Type
+## Attack Type
 
 There are 5 attack types: physical, magic, fire, lightning, holy. Each of them will have a unique damage value for the given input. The total attack power is their sum, but we want to return every one of them separately.
 
-**The formula is exactly the same for every attack type.** So, for the sake of clarity of the example, let's calculate only *fire* damage. Keep in mind that we want two values: base fire damage and the added fire damage from the upgrade level/attribute scaling.
+**The formula is exactly the same for every attack type**. So, for the sake of clarity of the example, let's calculate only *fire* damage. Keep in mind that we want two values: base fire damage and the added fire damage from the upgrade level/attribute scaling.
 
-### Base Fire Damage
+## Base Fire Damage
 
-To get the base fire damage we only multiply the fire damage of the weapon with the affinity applied with the multiplier we get from the upgrade level.
+To calculate the base fire damage we only multiply the fire damage of the weapon with the affinity applied with the multiplier we get from the upgrade level.
 
 **ERDB data**
 ```blitzmax
@@ -85,5 +85,22 @@ reinforcement_properties = reinforcements.json/Reinforcements/{reinforcement_typ
 
 base_fire_damage = affinity_properties/damage/fire * reinforcement_properties/damage/fire
 ```
+
+**Game extracted data**
+```blitzmax
+armament_properties      = EquipWeaponParam[{armament_id} + {affinity_id}]
+reinforcement_type       = armament_properties/reinforceTypeId
+reinforcement_properties = ReinforceWeaponParam[{reinforcement_type}]/{upgrade_level}
+
+base_fire_damage = armament_properties/attackBaseFire * reinforcement_properties/fireAtkRate
+```
+
+## Scaled Fire Damage
+
+Calculating the scaled fire damage requires some more work. First, this is where we take a look at every damage-affecting player attribute and its value. We need to calculate the scaled fire damage for **each** such attribute. **The resulting scaled fire damage is the sum of all our results**.
+
+**The formula is exactly the same for every damage-affecting player attribute**. So, again, for the sake of clarity of the example, let's calculate only scaled *fire* damage of the armament/affinity/level in relation to how much *faith* we have.
+
+## Scaled Fire Damage (by Faith)
 
 # Calculating Status Effects
