@@ -52,3 +52,24 @@ We will focus on calculating damages of every attack type and build up of every 
 > **NOTE 3:** `CalcCorrectGraph` defines different coefficients for how multipliers are calculated for player attribute value within certain thresholds. It is commonly converted to a form called `CalcCorrectGraphEz` where these coefficients and thresholds are turned into what resembles an actual graph, where every attribute value (from 0 to 150) is mapped to their respective multipliers. This way we don't need to do any calculations but only supply the attribute value to find the multiplier. `correction-graph.json` assumes the `CalcCorrectGraphEz` form. If you are curious about the conversion algorithm you can check it out in [Python](https://github.com/EldenRingDatabase/erdb/blob/077635b2707b5202e5c2b94fc984d8312a8ea1f9/scripts/generate_correction_graph.py#L7) or [C#](https://github.com/kingborehaha/CalcCorrectGraph-Calculation-Tool/blob/0f8d254c322eaeb9f091641920e2cb8faf6fa6d5/Form1.cs#L58).
 
 ### Input requirements
+
+* Armament name
+* Armament affinity
+* Armament upgrade level
+* Player attributes affecting damage (strength, dexterity, intelligence, faith, arcane)
+
+Having all that we can start the calculations.
+
+# Calculating Attack Power
+
+### Attack Type
+
+There are 5 attack types: physical, magic, fire, lightning, holy. Each of them will have a unique damage value for the given input. The total attack power is their sum, but we want to return every one of them separately.
+
+**The formula is exactly the same for every attack type.** So, for the sake of clarity of the example, let's calculate only *fire* damage. Keep in mind that we want two values: base fire damage and the added fire damage from the upgrade level/attribute scaling.
+
+### Base Fire Damage
+
+
+
+# Calculating Status Effects
