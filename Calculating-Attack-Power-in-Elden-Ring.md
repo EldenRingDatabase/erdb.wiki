@@ -1,6 +1,6 @@
 # Preamble
 
-## What this article is for (pls read)
+## What this article is for
 
 This article goes though the process of calculating Elden Ring attack values using **ERDB data**. [ERDB](https://github.com/EldenRingDatabase/erdb) collects files extracted from the game and outputs JSONs with a **different** layout than original, modeled specifically to be easily parsable by whatever is reading them.
 
