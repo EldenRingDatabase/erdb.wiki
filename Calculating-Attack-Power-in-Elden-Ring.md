@@ -14,15 +14,15 @@ The script's API is used like this:
 ```python
 from attack_power import Attributes, ArmamentCalculator, CalculatorData
 
-player_attribs = Attributes.from_string("40,40,15,15,7")                   # strength, dexterity, intelligence, faith, arcane
-calc_data      = CalculatorData.create(pathlib.Path("/path/to/erdb_data")) # object storing all data needed for calculations
-armament_calc  = ArmamentCalculator(calc_data, "Claymore", "Heavy", "25")  # object caching relevant data for weapon/affinity/level
+player_attribs = Attributes.from_string("40,40,15,15,7")                   # str, dex, int, fth, arc
+calc_data      = CalculatorData.create(pathlib.Path("/path/to/erdb_data")) # all data needed for calculations
+armament_calc  = ArmamentCalculator(calc_data, "Claymore", "Heavy", "25")  # relevant data for weapon/affinity/level
 
 attack_power = armament_calc.attack_power(player_attribs)
 physical     = attack_power.physical                                       # can be accessed individually...
 print(f"Physical: {physical.base} +{physical.scaling} ({physical.total})")
 
-armament_calc.set_affinity("Blood", calc_data)                             # change some property, relevant data gets re-cached
+armament_calc.set_affinity("Blood", calc_data)                             # relevant data gets re-cached
 
 for effect, value in armament_calc.status_effects(player_attribs).items(): # ... or can be accessed while iterating
     print(f"{effect}: {value.base} +{value.scaling} ({value.total})")
@@ -30,7 +30,7 @@ for effect, value in armament_calc.status_effects(player_attribs).items(): # ...
 
 # Let's start
 
-This article will in part be a documentation of the reference calculator I wrote [here](https://github.com/EldenRingDatabase/erdb/blob/master/scripts/attack_power.py). I will write formulas as well as show relevant Python snippets related to them.
+This article will in part be a documentation of the reference calculator mentioned above. I will write formulas as well as show relevant Python snippets related to them.
 
 We will focus on calculating damages of every attack type and build up of every status effect, if the armament has any. Furthermore, every damage we calculate will be composed of two values: base damage and the added scaling. They are shown separate in-game, so let's have them split as well. The total AR will be the sum of base and added scaling values of every attack type.
 
