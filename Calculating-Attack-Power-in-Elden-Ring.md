@@ -80,19 +80,19 @@ To calculate the base fire damage we only multiply the fire damage of the weapon
 **ERDB data**
 ```blitzmax
 affinity_properties      = armaments.json/Armaments/{armament_name}/affinity/{affinity}
-reinforcement_type       = affinity_properties/reinforcement_type
+reinforcement_type       = {affinity_properties}/reinforcement_type
 reinforcement_properties = reinforcements.json/Reinforcements/{reinforcement_type}/{upgrade_level}
 
-base_fire_damage = affinity_properties/damage/fire * reinforcement_properties/damage/fire
+base_fire_damage = {affinity_properties}/damage/fire * {reinforcement_properties}/damage/fire
 ```
 
 **Game extracted data**
 ```blitzmax
 armament_properties      = EquipWeaponParam[{armament_id} + {affinity_id}]
-reinforcement_type       = armament_properties/reinforceTypeId
+reinforcement_type       = {armament_properties}/reinforceTypeId
 reinforcement_properties = ReinforceWeaponParam[{reinforcement_type}]/{upgrade_level}
 
-base_fire_damage = armament_properties/attackBaseFire * reinforcement_properties/fireAtkRate
+base_fire_damage = {armament_properties}/attackBaseFire * {reinforcement_properties}/fireAtkRate
 ```
 
 ## Scaled Fire Damage
