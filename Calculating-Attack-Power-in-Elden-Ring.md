@@ -90,7 +90,7 @@ base_fire_damage = {affinity_properties}/damage/fire * {reinforcement_properties
 ```blitzmax
 armament_properties      = EquipWeaponParam[{armament_id} + {affinity_id}]
 reinforcement_type       = {armament_properties}/reinforceTypeId
-reinforcement_properties = ReinforceWeaponParam[{reinforcement_type}]/{upgrade_level}
+reinforcement_properties = ReinforceWeaponParam[{reinforcement_type} + {upgrade_level}]
 
 base_fire_damage = {armament_properties}/attackBaseFire * {reinforcement_properties}/fireAtkRate
 ```
