@@ -117,7 +117,7 @@ if AttackElementCorrectParam[{correction_attack_id}]/isFaithCorrect_byFire == 0:
     return 0.0
 ```
 
-Another check we should do is for attribute requirements. But, before that, we need to calculate something called scaling impact ratio (ERDB) or influence correct rate (Params). This multiplier (usually `1.0`) affects the end result but also the damage penalization when attributes are not met.
+Another check we should do is for attribute requirements. But, before that, we need to grab something called scaling impact ratio (ERDB) or influence correct rate (Params). This multiplier (usually `1.0`) affects the end result but also the damage penalization when attributes are not met.
 
 ```blitzmax
 ' ERDB
