@@ -14,18 +14,18 @@ The script's API is used like this:
 ```python
 from attack_power import Attributes, ArmamentCalculator, CalculatorData
 
-player_attribs = Attributes.from_string("40,40,15,15,7")                   # str, dex, int, fth, arc
-calc_data      = CalculatorData.create(pathlib.Path("/path/to/erdb_data")) # all data needed for calculations
-armament_calc  = ArmamentCalculator(calc_data, "Claymore", "Heavy", "25")  # relevant data for weapon/affinity/level
+attribs = Attributes.from_string("40,40,15,15,7")                # str, dex, int, fth, arc
+data    = CalculatorData.create("/path/to/erdb_data")            # all data needed for calculations
+calc    = ArmamentCalculator(data, "Claymore", "Heavy", "25")    # relevant data for weapon/affinity/level
 
-attack_power = armament_calc.attack_power(player_attribs)
-physical     = attack_power.physical                                       # can be accessed individually...
-print(f"Physical: {physical.base} +{physical.scaling} ({physical.total})")
+attack_power = calc.attack_power(attribs)
+phys = attack_power.physical                                     # can be accessed individually...
+print(f"Physical: {phys.base} +{phys.scaling} ({phys.total})")
 
-armament_calc.set_affinity("Blood", calc_data)                             # relevant data gets re-cached
+calc.set_affinity("Blood", data)                                 # relevant data gets re-cached
 
-for effect, value in armament_calc.status_effects(player_attribs).items(): # ... or can be accessed while iterating
-    print(f"{effect}: {value.base} +{value.scaling} ({value.total})")
+for effect, value in calc.status_effects(attribs).items():       # ... or can be accessed iteratively
+    print(f"{effect}: {value.total}")
 ```
 
 # Let's start
