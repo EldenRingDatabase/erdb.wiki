@@ -113,7 +113,7 @@ if correction-attack.json/CorrectionAttack/{correction_attack_id}/correction/fir
 
 ' game params
 correction_attack_id = EquipWeaponParam[{armament_id} + {affinity_id}]/attackElementCorrectId
-if AttackElementCorrectParam[{correction_attack_id}]/isFaithCorrect_byFire == false:
+if AttackElementCorrectParam[{correction_attack_id}]/isFaithCorrect_byFire == 0:
     return 0.0
 ```
 
