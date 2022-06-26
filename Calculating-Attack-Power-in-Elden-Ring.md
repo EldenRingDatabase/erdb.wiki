@@ -130,7 +130,7 @@ scaling_impact_ratio = AttackElementCorrectParam[{correction_attack_id}]/Influen
 Now we check the requirements, and return penalized scaling if not met. This penalization is actually negative, so adding it to the base damage effectively lowers it. The formula goes like this (usually returns `-0.4`):
 
 ```blitzmax
-if {fire_points} < armaments.json/Armaments/{armament_name}/requirements.get("fire", default=0):
+if {faith_points} < armaments.json/Armaments/{armament_name}/requirements.get("faith", default=0):
     return 0.6 * (scaling_impact_ratio - 1) - 0.4
 
 ' use `properFaith` property from `EquipWeaponParam` for game params
