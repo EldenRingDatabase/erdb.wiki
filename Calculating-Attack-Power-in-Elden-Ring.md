@@ -155,7 +155,7 @@ base_scaling = correction-attack.json/CorrectionAttack/{correction_attack_id}/ov
 base_scaling = AttackElementCorrectParam[{correction_attack_id}]/overwriteFaithCorrectRate_byFire if not "-1"
 ```
 
-Let's see how faith points come into play here. We calculate the value called scaling correction from them utilizing `correction-graph.json`/`CalcCorrectGraphEz` (reminder that `CalcCorrectGraphEz` is the precalculated `CalcCorrectGraph` table).
+Now, let's see how faith points come into play here. We calculate the value called scaling correction from them, utilizing `correction-graph.json`/`CalcCorrectGraphEz` (reminder that `CalcCorrectGraphEz` is the precalculated `CalcCorrectGraph` table).
 
 ```blitzmax
 ' ERDB
@@ -179,6 +179,7 @@ Now, we need to calculate this scaled value for every player attribute and sum e
 
 ```blitzmax
 scaled_fire_damage = base_fire_damage * (fire_scaling["strength"] + fire_scaling["faith"] + ...)
+return base_fire_damage, scaled_fire_damage
 ```
 
 # Calculating Status Effects
