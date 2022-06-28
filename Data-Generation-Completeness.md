@@ -45,7 +45,7 @@ This page overviews what kind of data is generated for each object and its limit
 🟢 | full_hex_id
 🟢 | id
 🟢 | name
-🟢 | summary | not displayed in-game, but present in files for most armor pieces
+🟢 | summary | not displayed in-game, but present in files for most ashes of war
 🟢 | description
 🟢 | is_tradable
 🟢 | price_sold
