@@ -8,6 +8,7 @@ This page overviews what kind of data is generated for each object and its limit
 🔵 not part of the game
 
 ### Contents
+* [Armaments](#armaments)
 * [Armor](#armor)
 * [Ashes of War](#ashes-of-war)
 * [Spirit Ashes](#spirit-ashes)
@@ -15,6 +16,46 @@ This page overviews what kind of data is generated for each object and its limit
 * [Effects](#effects)
 
 ***
+
+# Armaments
+
+|   | field | notes |
+| - | ----- | ----- |
+🟢 | full_hex_id
+🟢 | id
+🟢 | name
+🟠 | summary | hardcoded to "no summary"
+🟢 | description
+🟢 | is_tradable
+🟢 | price_sold
+🟠 | max_held | hardcoded 999 for all armaments
+🟠 | max_stored | hardcoded 999 for all armaments
+🔴 | locations
+🔵 | remarks
+🟢 | behavior_variation_id
+🟢 | class
+🟢 | weight
+🟢 | default_skill_id
+🟢 | allow_ash_of_war
+🟢 | is_buffable
+🟢 | is_l1_guard
+🟢 | upgrade_material
+🟢 | upgrade_costs
+🟢 | attack_attributes
+🟢 | sp_consumption_rate
+🟢 | requirement
+🟡 | effects | see limits of [Effect](#effects) generator
+🟢 | affinity | relates to names of possible affinities
+🟢 | affinity/full_hex_id
+🟢 | affinity/id
+🟢 | affinity/reinforcement_id
+🟢 | affinity/correction_attack_id
+🟢 | affinity/correction_calc_id
+🟢 | affinity/damage
+🟢 | affinity/scaling
+🟢 | affinity/resistance
+🟢 | affinity/status_effects
+🟢 | affinity/status_effect_overlay
 
 # Armor
 
