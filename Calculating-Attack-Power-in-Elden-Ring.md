@@ -40,16 +40,18 @@ We will focus on calculating damages of every attack type and build up of every 
 
 | required table | game counterpart | actual data needed |
 | -------------- | ---------------- | ------------------ |
-`armaments.json` | `EquipParamWeapon` | <ul><li>requirements (per weapon)</li><li>base damage (per affinity)</li><li>base scaling (per affinity)</li><li>reinforcement type for `reinforcements.json` (per affinity)</li><li>IDs to `correction-graph.json` for each attack type/status effect (per affinity)</li><li>ID to `correction-attack.json` (per affinity)</li><li>[ERDB only] status effects (per affinity)</li><li>[Params only] status effect IDs to `SpEffectParam` (per affinity)</li><li>[ERDB only] upgraded value of a specific status effect (per level)</li></ul>
-`reinforcements.json` | `ReinforceParamWeapon` | <ul><li>damage multiplier (per level)</li><li>scaling multiplier (per level)</li><li>[Params only] `SpEffectParam` offset for status effect upgrade (per level)</li></ul>
-`correction-graph.json` | `CalcCorrectGraph` | <ul><li>scaling multiplier for an attack type per player attribute value (for each attribute)</li><li>scaling multiplier for a status effect per player arcane value (only for status effects that scale: poison, bleed, sleep, madness)</li></ul>
-`correction-attack.json` | `AttackElementCorrectParam` | <ul><li>"correction" boolean (ex. `isFaithCorrect_byFire`) specifying whether an attribute can scale an attack type (usually `true`)</li><li>"ratio" multiplier (ex. `InfluenceFaithCorrectRate_byFire`) specifying how impactful the scaling is (usually `1.0`)</li><li>"override" multiplier (ex. `overwriteFaithCorrectRate_byFire`) which overrides the base scaling of the armament (usually `-1` [Params], not defined [ERDB])</li></ul>
+`armaments.json`<br/>/`Armaments` | `EquipParamWeapon` | <ul><li>requirements (per weapon)</li><li>base damage (per affinity)</li><li>base scaling (per affinity)</li><li>reinforcement type for `reinforcements.json` (per affinity)</li><li>IDs to `correction-graph.json` for each attack type/status effect (per affinity)</li><li>ID to `correction-attack.json` (per affinity)</li><li>[ERDB only] status effects (per affinity)</li><li>[Params only] status effect IDs to `SpEffectParam` (per affinity)</li><li>[ERDB only] upgraded value of a specific status effect (per level)</li></ul>
+`reinforcements.json`<br/>/`Reinforcements` | `ReinforceParamWeapon` | <ul><li>damage multiplier (per level)</li><li>scaling multiplier (per level)</li><li>[Params only] `SpEffectParam` offset for status effect upgrade (per level)</li></ul>
+`correction-graph.json`<br/>/`CorrectionGraph` | `CalcCorrectGraph` | <ul><li>scaling multiplier for an attack type per player attribute value (for each attribute)</li><li>scaling multiplier for a status effect per player arcane value (only for status effects that scale: poison, bleed, sleep, madness)</li></ul>
+`correction-attack.json`<br/>/`CorrectionAttack` | `AttackElementCorrectParam` | <ul><li>"correction" boolean (ex. `isFaithCorrect_byFire`) specifying whether an attribute can scale an attack type (usually `true`)</li><li>"ratio" multiplier (ex. `InfluenceFaithCorrectRate_byFire`) specifying how impactful the scaling is (usually `1.0`)</li><li>"override" multiplier (ex. `overwriteFaithCorrectRate_byFire`) which overrides the base scaling of the armament (usually `-1` [Params], not defined [ERDB])</li></ul>
 
-> **NOTE 1:** `SpEffectParam` is required for retrieving status effects if not using ERDB data.
+> **NOTE 1:** ERDB JSON files have an inner dict named after the file which contains the actual data (`armaments.json`/`Armaments`), snippets refer to this inner dict.
 
-> **NOTE 2:** `correction-attack.json`/`AttackElementCorrectParam` is not used for status effects.
+> **NOTE 2:** `SpEffectParam` is required for retrieving status effects if not using ERDB data.
 
-> **NOTE 3:** `CalcCorrectGraph` defines different coefficients for how multipliers are calculated for player attribute value within certain thresholds. It is commonly converted to a form called `CalcCorrectGraphEz` where these coefficients and thresholds are turned into what resembles an actual graph, where every attribute value (from 0 to 150) is mapped to their respective multipliers. This way we don't need to do any calculations but only supply the attribute value to find the multiplier. `correction-graph.json` assumes the `CalcCorrectGraphEz` form. If you are curious about the conversion algorithm you can check it out in [Python](https://github.com/EldenRingDatabase/erdb/blob/077635b2707b5202e5c2b94fc984d8312a8ea1f9/scripts/generate_correction_graph.py#L7) or [C#](https://github.com/kingborehaha/CalcCorrectGraph-Calculation-Tool/blob/0f8d254c322eaeb9f091641920e2cb8faf6fa6d5/Form1.cs#L58).
+> **NOTE 3:** `correction-attack.json`/`AttackElementCorrectParam` is not used for status effects.
+
+> **NOTE 4:** `CalcCorrectGraph` defines different coefficients for how multipliers are calculated for player attribute value within certain thresholds. It is commonly converted to a form called `CalcCorrectGraphEz` where these coefficients and thresholds are turned into what resembles an actual graph, where every attribute value (from 0 to 150) is mapped to their respective multipliers. This way we don't need to do any calculations but only supply the attribute value to find the multiplier. `correction-graph.json` assumes the `CalcCorrectGraphEz` form. If you are curious about the conversion algorithm you can check it out in [Python](https://github.com/EldenRingDatabase/erdb/blob/077635b2707b5202e5c2b94fc984d8312a8ea1f9/scripts/generate_correction_graph.py#L7) or [C#](https://github.com/kingborehaha/CalcCorrectGraph-Calculation-Tool/blob/0f8d254c322eaeb9f091641920e2cb8faf6fa6d5/Form1.cs#L58).
 
 ### Input requirements (if using ERDB data)
 
@@ -79,9 +81,9 @@ To calculate the base fire damage we only multiply the fire damage of the weapon
 
 ```blitzmax
 ' ERDB
-affinity_properties      = armaments.json/Armaments/{armament_name}/affinity/{affinity}
+affinity_properties      = Armaments/{armament_name}/affinity/{affinity}
 reinforcement_type       = {affinity_properties}/reinforcement_type
-reinforcement_properties = reinforcements.json/Reinforcements/{reinforcement_type}/{upgrade_level}
+reinforcement_properties = Reinforcements/{reinforcement_type}/{upgrade_level}
 
 base_fire_damage = {affinity_properties}/damage/fire * {reinforcement_properties}/damage/fire
 
@@ -95,7 +97,7 @@ base_fire_damage = {armament_properties}/attackBaseFire * {reinforcement_propert
 
 ## Scaled Fire Damage
 
-Calculating the scaled fire damage requires some more work. First, this is where we take a look at every damage-affecting player attribute and its value. We need to calculate the scaled fire damage for **each** such attribute. **The actual scaled fire damage is the sum of all our results**.
+Calculating the scaled fire damage requires some more work. First, this is where we take a look at every damage-affecting player attribute and its value. We need to calculate the scaled fire damage for **each** such attribute. **The actual scaled fire damage multiplier is the sum of all our results**.
 
 **The formula is exactly the same for every damage-affecting player attribute**. So, again, for the sake of clarity of the example, let's calculate only scaled *fire* damage of the armament/affinity/level in relation to how much *faith* we have.
 
@@ -108,7 +110,7 @@ First of all, we take a look at `correction-attack.json`/`AttackElementCorrectPa
 ```blitzmax
 ' ERDB
 correction_attack_id = {affinity_properties}/correction_attack_id
-if correction-attack.json/CorrectionAttack/{correction_attack_id}/correction/fire/faith == false:
+if CorrectionAttack/{correction_attack_id}/correction/fire/faith == false:
     return 0.0
 
 ' game params
@@ -121,7 +123,7 @@ Another check we should do is for attribute requirements. But, before that, we n
 
 ```blitzmax
 ' ERDB
-scaling_impact_ratio = correction-attack.json/CorrectionAttack/{correction_attack_id}/ratio/fire/faith
+scaling_impact_ratio = CorrectionAttack/{correction_attack_id}/ratio/fire/faith
 
 ' game params
 scaling_impact_ratio = AttackElementCorrectParam[{correction_attack_id}]/InfluenceFaithCorrectRate_byFire
@@ -130,8 +132,8 @@ scaling_impact_ratio = AttackElementCorrectParam[{correction_attack_id}]/Influen
 Now we check the requirements, and return penalized scaling if not met. This penalization is actually negative, so adding it to the base damage effectively lowers it. The formula goes like this (usually returns `-0.4`):
 
 ```blitzmax
-if {faith_points} < armaments.json/Armaments/{armament_name}/requirement.get("faith", default=0):
-    return 0.6 * (scaling_impact_ratio - 1) - 0.4
+if {faith_points} < Armaments/{armament_name}/requirement.get("faith", default=0):
+    return 0.6 * ({scaling_impact_ratio} - 1) - 0.4
 
 ' use `properFaith` property from `EquipWeaponParam` for game params
 ```
@@ -149,7 +151,7 @@ But, base scaling can potentially be completely overridden. `correction-attack.j
 
 ```blitzmax
 ' ERDB
-base_scaling = correction-attack.json/CorrectionAttack/{correction_attack_id}/override/fire.get("faith", base_scaling)
+base_scaling = CorrectionAttack/{correction_attack_id}/override/fire.get("faith", {base_scaling})
 
 ' game params
 base_scaling = AttackElementCorrectParam[{correction_attack_id}]/overwriteFaithCorrectRate_byFire if not "-1"
@@ -160,7 +162,7 @@ Now, let's see how faith points come into play here. We calculate the value call
 ```blitzmax
 ' ERDB
 correction_id      = {affinity_properties}/correction_calc_id/fire
-scaling_correction = correction-graph.json/CorrectionGraph/{correction_id}/{faith_points}
+scaling_correction = CorrectionGraph/{correction_id}/{faith_points}
 
 ' game params
 correction_id      = {affinity_properties}/correctType_Fire
@@ -170,7 +172,7 @@ scaling_correction = CalcCorrectGraphEz[{correction_id}]/{faith_points}
 And with that, we have all the values needed to know the faith scaling for fire damage on a particular armament+affinity:
 
 ```blitzmax
-return scaling_impact_ratio - 1 + base_scaling * level_scaling * scaling_correction * scaling_impact_ratio
+return {scaling_impact_ratio} - 1 + {base_scaling} * {level_scaling} * {scaling_correction} * {scaling_impact_ratio}
 ```
 
 ## Resulting Fire Damage
@@ -178,8 +180,17 @@ return scaling_impact_ratio - 1 + base_scaling * level_scaling * scaling_correct
 Now, we need to calculate this scaled value for every player attribute and sum everything up. After summing, multiply it with base fire damage we calculated in the previous section to get the effective damage boost from the attributes.
 
 ```blitzmax
-scaled_fire_damage = base_fire_damage * (fire_scaling["strength"] + fire_scaling["faith"] + ...)
-return base_fire_damage, scaled_fire_damage
+fire_scaling_multiplier = fire_scaling("strength") + fire_scaling("dexterity") + ... ' int, fth, arc
+' scaled_fire_damage    = {base_fire_damage} * {fire_scaling_multiplier} <- NOT YET RIGHT
+```
+
+One last thing we need to keep in mind: the game introduces a lower cap on `scaled_fire_damage` in case multiple `fire_scaling`s are negative values (because multiple requirements might not be met). This cap is the lowest `fire_scaling` for all attributes we calculated and it simply means that `fire_scaling_multiplier` cannot go lower than it.
+
+```blitzmax
+fire_scaling_low_cap = min(fire_scaling("strength"), fire_scaling("dexterity"), ...)
+scaled_fire_damage   = {base_fire_damage} * max({fire_scaling_low_cap}, {fire_scaling_multiplier})
+
+return {base_fire_damage}, {scaled_fire_damage} ' return the two values from our function
 ```
 
 # Calculating Status Effects
