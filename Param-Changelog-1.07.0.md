@@ -6,9 +6,6 @@
 * [Talismans](#Talismans-)
 ***
 # Armaments [[^](#contents)]
-### Highland Axe
-`effects > 0 > conditions`
-```diff
 ### Nightrider Glaive
 `behavior_variation_id`
 ```diff
@@ -24,31 +21,7 @@
 ```
 
 ### Fingerprint Stone Shield
-`affinity > Cold > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Fire > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Sacred > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Keen > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Heavy > guard > guard_boost`
+`affinity > Occult > guard > guard_boost`
 ```diff
 - 81.0
 + 77.0
@@ -66,19 +39,19 @@
 + 77.0
 ```
 
-`affinity > Poison > guard > guard_boost`
+`affinity > Standard > guard > guard_boost`
 ```diff
 - 81.0
 + 77.0
 ```
 
-`affinity > Occult > guard > guard_boost`
+`affinity > Cold > guard > guard_boost`
 ```diff
 - 81.0
 + 77.0
 ```
 
-`affinity > Quality > guard > guard_boost`
+`affinity > Sacred > guard > guard_boost`
 ```diff
 - 81.0
 + 77.0
@@ -90,7 +63,31 @@
 + 77.0
 ```
 
-`affinity > Standard > guard > guard_boost`
+`affinity > Poison > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Heavy > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Fire > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Quality > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Keen > guard > guard_boost`
 ```diff
 - 81.0
 + 77.0
@@ -100,6 +97,13 @@
 ```diff
 - 81.0
 + 77.0
+```
+
+### Highland Axe
+`effects > 0 > conditions`
+```diff
+  Roar Attack
++ Unknown Attack
 ```
 # Armor [[^](#contents)]
 ### Iron Helmet
@@ -4067,3 +4071,6 @@
 ### Hammer Talisman
 `effects > 0 > value`
 ```diff
+- 1.2
++ 1.4
+```
