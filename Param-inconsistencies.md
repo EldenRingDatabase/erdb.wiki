@@ -45,11 +45,11 @@ Blood Rotten Greataxe was broken in update [`1.05`](https://github.com/EldenRing
 
 ## Perfumer Robe (Altered)
 
-The "Focus" stat of armor governs resistance to Sleep and Madness, but in game params those are separate values. These values differ **only** for Perfumer Robe (Altered) of any armor in the game. In-game, the Focus value of 57 (one of Madness) is shown.
+The "Focus" stat of armor governs resistance to Sleep and Madness, but in game those params are separate values. These values differ **only** for Perfumer Robe (Altered) of any armor in the game. In-game, the Focus value of 57 (one of Madness) is shown.
 
 ## Mask of Confidence
 
-The "Robustness" stat of armor governs resistance to Hemorrhage and Frost, but in game params those are separate values. These values differ **only** for Mask of Confidence of any armor in the game. In-game, the Robustness value of 11 (one of Hemorrhage) is shown.
+The "Robustness" stat of armor governs resistance to Hemorrhage and Frost, but in game those params are separate values. These values differ **only** for Mask of Confidence of any armor in the game. In-game, the Robustness value of 11 (one of Hemorrhage) is shown.
 
 ## Rock Blaster
 
