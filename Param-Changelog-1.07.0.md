@@ -1,11 +1,41 @@
-### This changelog doesn't detect changes only for tools and magic yet. It's likely this is incomplete because of some internal type changes specifically to 1.07 (which erdb wasn't ready for).
+### This changelog doesn't detect changes for certain tools.
 
 # Contents
 * [Armaments](#Armaments-)
 * [Armor](#Armor-)
+* [Spells](#Spells-)
 * [Talismans](#Talismans-)
+* [Tools](#Tools-)
 ***
 # Armaments [[^](#contents)]
+### Warpick
+`description`
+```diff
+- Great hammer with a hard protruding beak.
++ Battle hammer with a hard protruding beak.
+  A pickaxe designed for combat, in essence.
+  
+  A simple but highly effective weapon, the weighty piercing attack casually rips through metal armor.
+```
+
+### Morning Star
+`description`
+```diff
+- Great hammer comprised of a globe attached to a handle. Though a bludgeon dealing strike damage, the appellative star is covered in spikes which cause blood loss.
++ Battle hammer comprised of a globe attached to a handle. Though a bludgeon dealing strike damage, the appellative star is covered in spikes which cause blood loss.
+  
+  Ironic given its graceful name, this weapon often reeks of blood.
+```
+
+### Monk's Flamemace
+`description`
+```diff
+- Great hammer made to resemble flickering flames. Signature weapon of the Fire Monks, who hail from the Mountaintops of the Giants.
++ Battle hammer made to resemble flickering flames. Signature weapon of the Fire Monks, who hail from the Mountaintops of the Giants.
+  
+  The unique strong attack rouses fiery combative spirit.
+```
+
 ### Nightrider Glaive
 `behavior_variation_id`
 ```diff
@@ -21,6 +51,48 @@
 ```
 
 ### Fingerprint Stone Shield
+`affinity > Quality > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Fire > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Keen > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Sacred > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Blood > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Heavy > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
+`affinity > Standard > guard > guard_boost`
+```diff
+- 81.0
++ 77.0
+```
+
 `affinity > Occult > guard > guard_boost`
 ```diff
 - 81.0
@@ -33,25 +105,7 @@
 + 77.0
 ```
 
-`affinity > Flame Art > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Standard > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Cold > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Sacred > guard > guard_boost`
+`affinity > Poison > guard > guard_boost`
 ```diff
 - 81.0
 + 77.0
@@ -63,37 +117,13 @@
 + 77.0
 ```
 
-`affinity > Poison > guard > guard_boost`
+`affinity > Cold > guard > guard_boost`
 ```diff
 - 81.0
 + 77.0
 ```
 
-`affinity > Heavy > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Fire > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Quality > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Keen > guard > guard_boost`
-```diff
-- 81.0
-+ 77.0
-```
-
-`affinity > Blood > guard > guard_boost`
+`affinity > Flame Art > guard > guard_boost`
 ```diff
 - 81.0
 + 77.0
@@ -848,14 +878,14 @@
 + 16
 ```
 
-### Nox Monk Bracelets
+### Nox Bracelets
 `resistances > poise`
 ```diff
 - 1
 + 3
 ```
 
-### Nox Monk Greaves
+### Nox Greaves
 `resistances > poise`
 ```diff
 - 4
@@ -991,15 +1021,15 @@
 ### Sanguine Noble Hood
 `resistances > poise`
 ```diff
-- 1
-+ 3
+- 0
++ 2
 ```
 
 ### Sanguine Noble Robe
 `resistances > poise`
 ```diff
 - 2
-+ 8
++ 10
 ```
 
 ### Sanguine Noble Waistcloth
@@ -1408,20 +1438,6 @@
 + 3
 ```
 
-### Sanguine Noble Bracelets
-`resistances > poise`
-```diff
-- 1
-+ 3
-```
-
-### Sanguine Noble Trousers
-`resistances > poise`
-```diff
-- 1
-+ 5
-```
-
 ### Godskin Apostle Hood
 `resistances > poise`
 ```diff
@@ -1432,8 +1448,8 @@
 ### Godskin Apostle Robe
 `resistances > poise`
 ```diff
-- 5
-+ 12
+- 2
++ 8
 ```
 
 ### Godskin Apostle Bracelets
@@ -1444,6 +1460,34 @@
 ```
 
 ### Godskin Apostle Trousers
+`resistances > poise`
+```diff
+- 1
++ 5
+```
+
+### Godskin Noble Hood
+`resistances > poise`
+```diff
+- 1
++ 3
+```
+
+### Godskin Noble Robe
+`resistances > poise`
+```diff
+- 5
++ 12
+```
+
+### Godskin Noble Bracelets
+`resistances > poise`
+```diff
+- 1
++ 3
+```
+
+### Godskin Noble Trousers
 `resistances > poise`
 ```diff
 - 1
@@ -2970,6 +3014,15 @@
 ```
 
 ### Battlemage Robe
+`description`
+```diff
+- Robe worn by scholars of the Raya Lucaria Academy scholar, tattered from being worn on the battlefield.
++ Robe worn by scholars of the Raya Lucaria Academy, tattered from being worn on the battlefield.
+  
+  Whenever war broke out and the academy sealed its gates, only Haima's scholars dared venture outside.
+  Seclusion is no way to foster discovery; it is only a convenient form of escape.
+```
+
 `resistances > poise`
 ```diff
 - 2
@@ -3193,7 +3246,7 @@
 + 17
 ```
 
-### Chain Gauntlets
+### Gauntlets
 `resistances > poise`
 ```diff
 - 3
@@ -4067,10 +4120,582 @@
 - 2
 + 8
 ```
+# Spells [[^](#contents)]
+### Glintstone Cometshard
+`sp_cost`
+```diff
+- 30
++ 28
+```
+
+`fp_cost`
+```diff
+- 19
++ 17
+```
+
+`sp_cost_extra`
+```diff
+- 9
++ 8
+```
+
+### Comet
+`sp_cost`
+```diff
+- 35
++ 31
+```
+
+`fp_cost`
+```diff
+- 26
++ 24
+```
+
+`sp_cost_extra`
+```diff
+- 11
++ 9
+```
+
+### Glintstone Stars
+`fp_cost`
+```diff
+- 14
++ 12
+```
+
+### Glintstone Arc
+`fp_cost`
+```diff
+- 10
++ 9
+```
+
+### Cannon of Haima
+`fp_cost`
+```diff
+- 45
++ 38
+```
+
+### Shatter Earth
+`fp_cost`
+```diff
+- 12
++ 10
+```
+
+### Rock Blaster
+`fp_cost`
+```diff
+- 25
++ 22
+```
+
+`fp_cost_extra`
+```diff
+- 5
++ 4
+```
+
+### Gavel of Haima
+`sp_cost`
+```diff
+- 46
++ 38
+```
+
+`fp_cost`
+```diff
+- 25
++ 22
+```
+
+### Starlight
+`fp_cost`
+```diff
+- 12
++ 9
+```
+
+### Founding Rain of Stars
+`sp_cost`
+```diff
+- 37
++ 31
+```
+
+`fp_cost`
+```diff
+- 32
++ 27
+```
+
+`sp_cost_extra`
+```diff
+- 11
++ 9
+```
+
+### Stars of Ruin
+`sp_cost`
+```diff
+- 33
++ 29
+```
+
+`fp_cost`
+```diff
+- 38
++ 32
+```
+
+`sp_cost_extra`
+```diff
+- 10
++ 7
+```
+
+### Glintblade Phalanx
+`fp_cost`
+```diff
+- 20
++ 18
+```
+
+### Carian Phalanx
+`fp_cost`
+```diff
+- 26
++ 24
+```
+
+### Greatblade Phalanx
+`fp_cost`
+```diff
+- 35
++ 30
+```
+
+### Rennala's Full Moon
+`fp_cost`
+```diff
+- 55
++ 47
+```
+
+### Ranni's Dark Moon
+`fp_cost`
+```diff
+- 62
++ 57
+```
+
+### Magic Downpour
+`fp_cost`
+```diff
+- 20
++ 18
+```
+
+### Loretta's Greatbow
+`fp_cost`
+```diff
+- 28
++ 24
+```
+
+### Loretta's Mastery
+`fp_cost`
+```diff
+- 43
++ 39
+```
+
+### Zamor Ice Storm
+`fp_cost`
+```diff
+- 22
++ 17
+```
+
+### Carian Greatsword
+`fp_cost`
+```diff
+- 14
++ 12
+```
+
+### Adula's Moonblade
+`fp_cost`
+```diff
+- 26
++ 22
+```
+
+### Carian Piercer
+`fp_cost`
+```diff
+- 19
++ 17
+```
+
+### Shattering Crystal
+`sp_cost`
+```diff
+- 35
++ 30
+```
+
+`fp_cost`
+```diff
+- 32
++ 21
+```
+
+`sp_cost_extra`
+```diff
+- 11
++ 8
+```
+
+### Crystal Release
+`fp_cost`
+```diff
+- 38
++ 34
+```
+
+### Ambush Shard
+`fp_cost`
+```diff
+- 16
++ 13
+```
+
+### Night Comet
+`fp_cost`
+```diff
+- 24
++ 21
+```
+
+### Unseen Blade
+`fp_cost`
+```diff
+- 18
++ 13
+```
+
+### Magma Shot
+`fp_cost`
+```diff
+- 18
++ 16
+```
+
+### Gelmir's Fury
+`fp_cost`
+```diff
+- 27
++ 16
+```
+
+### Roiling Magma
+`fp_cost`
+```diff
+- 32
++ 28
+```
+
+### Rykard's Rancor
+`fp_cost`
+```diff
+- 26
++ 23
+```
+
+### Briars of Sin
+`fp_cost`
+```diff
+- 9
++ 6
+```
+
+### Briars of Punishment
+`description`
+```diff
+  An aberrant sorcery discovered by exiled criminals.
+  Theirs are the sorceries most reviled by the academy.
+  
+- Wounds the caster with thorns of sin, sending a trail of bloodthorns running over the ground to impale enemies from below.
++ Wounds the caster with thorns of punishment, sending a trail of bloodthorns running over the ground to impale enemies from below.
+  This sorcery can be cast repeatedly.
+  
+  The guilty, their eyes gouged by thorns, lived in eternal darkness. There, they discovered the blood star.
+```
+
+`fp_cost`
+```diff
+- 13
++ 9
+```
+
+### Rancorcall
+`fp_cost`
+```diff
+- 14
++ 12
+```
+
+### Ancient Death Rancor
+`fp_cost`
+```diff
+- 24
++ 21
+```
+
+### Tibia's Summons
+`fp_cost`
+```diff
+- 20
++ 17
+```
+
+### Death Lightning
+`fp_cost`
+```diff
+- 32
++ 28
+```
+
+### Flame, Fall Upon Them
+`fp_cost`
+```diff
+- 18
++ 16
+```
+
+### Whirl, O Flame!
+`fp_cost`
+```diff
+- 21
++ 19
+```
+
+### Giantsflame Take Thee
+`fp_cost`
+```diff
+- 32
++ 30
+```
+
+### Flame of the Fell God
+`fp_cost`
+```diff
+- 42
++ 34
+```
+
+### Burn, O Flame!
+`fp_cost`
+```diff
+- 30
++ 26
+```
+
+`fp_cost_extra`
+```diff
+- 0
++ 4
+```
+
+### Noble Presence
+`sp_cost`
+```diff
+- 35
++ 28
+```
+
+`sp_cost_extra`
+```diff
+- 11
++ 8
+```
+
+### Bloodflame Talons
+`fp_cost`
+```diff
+- 14
++ 12
+```
+
+### Bloodboon
+`fp_cost`
+```diff
+- 15
++ 13
+```
+
+### Assassin's Approach
+`description`
+```diff
+  Incantation of the Two Fingers' servants, who once served as the assassins of the Roundtable Hold.
+  
+  Completely silences the footsteps of the caster. Additionally, reduces fall damage and the sound produced by falling.
+- This sorcery can be cast while in motion or crouching.
++ This incantation can be cast while in motion or crouching.
+  
+  The assassins were charged with eliminating Tarnished who had strayed from guidance.
+```
+
+### Darkness
+`fp_cost`
+```diff
+- 34
++ 24
+```
+
+### Discus of Light
+`fp_cost`
+```diff
+- 9
++ 3
+```
+
+### Radagon's Rings of Light
+`fp_cost`
+```diff
+- 25
++ 21
+```
+
+### Elden Stars
+`fp_cost`
+```diff
+- 47
++ 41
+```
+
+### Lightning Strike
+`fp_cost`
+```diff
+- 21
++ 19
+```
+
+### Frozen Lightning Spear
+`fp_cost`
+```diff
+- 36
++ 29
+```
+
+### Ancient Dragons' Lightning Spear
+`fp_cost`
+```diff
+- 30
++ 25
+```
+
+### Fortissax's Lightning Spear
+`fp_cost`
+```diff
+- 45
++ 35
+```
+
+### Lansseax's Glaive
+`fp_cost`
+```diff
+- 28
++ 22
+```
+
+### Dragonclaw
+`fp_cost`
+```diff
+- 32
++ 24
+```
+
+### Dragonmaw
+`fp_cost`
+```diff
+- 46
++ 34
+```
+
+### Greyoll's Roar
+`fp_cost`
+```diff
+- 62
++ 50
+```
+
+### Scarlet Aeonia
+`sp_cost`
+```diff
+- 66
++ 50
+```
+
+`fp_cost`
+```diff
+- 56
++ 48
+```
+
+### Unendurable Frenzy
+`fp_cost`
+```diff
+- 30
++ 22
+```
+
+### Aspects of the Crucible: Tail
+`fp_cost`
+```diff
+- 22
++ 20
+```
+
+### Aspects of the Crucible: Horns
+`fp_cost`
+```diff
+- 20
++ 18
+```
+
+### Black Blade
+`sp_cost`
+```diff
+- 51
++ 44
+```
 # Talismans [[^](#contents)]
 ### Hammer Talisman
 `effects > 0 > value`
 ```diff
 - 1.2
 + 1.4
+```
+
+### Godfrey Icon
+`description`
+```diff
+  A legendary talisman depicting the Elden Lord Godfrey.
+  Raises charge attack power of sorceries, incantations, and skills.
+  
+- Godfrey was a ferocious warrior. When he vowed to become a lord, he took the Beast Regent Serosh upon on his back to suppress the ceaseless lust for battle that raged within.
++ Godfrey was a ferocious warrior. When he vowed to become a lord, he took the Beast Regent Serosh upon his back to suppress the ceaseless lust for battle that raged within.
+```
+# Tools [[^](#contents)]
+### Shield Grease
+`effects`
+```diff
+  +1.2% Absorption (under conditions ['Left-hand Buff VFX']) on tick 0.06 s
+- +1.13% Stability (under conditions ['Left-hand Buff VFX']) on tick 0.06 s
 ```
