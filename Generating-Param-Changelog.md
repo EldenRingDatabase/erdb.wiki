@@ -77,4 +77,9 @@ This is a table of all depot IDs for all versions of ELDEN RING
 | 1.03.1      | 1.03.1             | 18 March 2022    | [4184470574449278742](https://steamdb.info/depot/1245621/history/?changeid=M:4184470574449278742)  | [1818823056518338435](https://steamdb.info/depot/1245624/history/?changeid=M:1818823056518338435) |
 | 1.03.2      | 1.03.2             | 23 March 2022    | [651592403601971015](https://steamdb.info/depot/1245621/history/?changeid=M:651592403601971015)   | [4044806403270059785](https://steamdb.info/depot/1245624/history/?changeid=M:4044806403270059785) |
 | 1.03.2      | 1.03.3             | 4 April 2022     | [1350518633714853355](https://steamdb.info/depot/1245621/history/?changeid=M:1350518633714853355)  | [720109551070512102](https://steamdb.info/depot/1245624/history/?changeid=M:720109551070512102) |
+| 1.04.0      | 1.04.1             | 19 April 2022    | [8069659878263483524](https://steamdb.info/depot/1245621/history/?changeid=M:8069659878263483524)  | [3842441351441332671](https://steamdb.info/depot/1245624/history/?changeid=M:3842441351441332671) |
+| 1.04.1      | 1.04.2             | 27 April 2022    | [5549404803804930418](https://steamdb.info/depot/1245621/history/?changeid=M:5549404803804930418)  | [5791124707785218756](https://steamdb.info/depot/1245624/history/?changeid=M:5791124707785218756) |
+| 1.05.0      | 1.05.0             | 13 June 2022     | [669913989806054276](https://steamdb.info/depot/1245621/history/?changeid=M:669913989806054276)   | [4098090331125924085](https://steamdb.info/depot/1245624/history/?changeid=M:4098090331125924085) |
+| 1.06.0      | 1.06.0             | 9 August 2022    | [7390308227620828825](https://steamdb.info/depot/1245621/history/?changeid=M:7390308227620828825)  | [3543133264392777007](https://steamdb.info/depot/1245624/history/?changeid=M:3543133264392777007) |
+|
 
