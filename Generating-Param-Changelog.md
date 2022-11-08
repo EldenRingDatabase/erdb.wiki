@@ -64,9 +64,9 @@ Steam [_depots_](https://steamdb.info/faq/#depot) are sets of files assigned to 
 1. Each depot folder will contain the `Game` folder, merge the `Game` folders together.
 1. The `Game` folder is now ready to be unpacked by UXM and parsed by ERDB.
 
-# Depots and versions table
+# Depots and versions
 
-This is a table of all depot IDs for all versions of ELDEN RING
+This is a table of all depot IDs for all versions of ELDEN RING:
 
 | app version | regulation version | release date     | ELDEN RING CONTENT | ELDEN RING ROW |
 | :---------: | :----------------: | ---------------: | :----------------: | :------------: |
