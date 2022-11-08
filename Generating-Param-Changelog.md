@@ -69,7 +69,7 @@ Steam [_depots_](https://steamdb.info/faq/#depot) are sets of files assigned to 
 This is a table of all depot IDs for all versions of ELDEN RING
 
 | app version | regulation version | release date     | ELDEN RING CONTENT | ELDEN RING ROW |
-| ----------- | ------------------ | ---------------- | ------------------ | -------------- |
+| :---------: | :----------------: | ---------------: | :----------------: | :------------: |
 | 1.02.1      | 1.02.1             | 26 February 2022 | [1407168856170856990](https://steamdb.info/depot/1245621/history/?changeid=M:1407168856170856990)  | [7247269162244593852](https://steamdb.info/depot/1245624/history/?changeid=M:7247269162244593852) |
 | 1.02.2      | 1.02.1             | 2 March 2022     | [6547132897495116539](https://steamdb.info/depot/1245621/history/?changeid=M:6547132897495116539)  | [356983854802015533](https://steamdb.info/depot/1245624/history/?changeid=M:356983854802015533) |
 | 1.02.3      | 1.02.1             | 4 March 2022     | [8390693081119963338](https://steamdb.info/depot/1245621/history/?changeid=M:8390693081119963338)  | [2484355486124511110](https://steamdb.info/depot/1245624/history/?changeid=M:2484355486124511110) |
@@ -81,5 +81,6 @@ This is a table of all depot IDs for all versions of ELDEN RING
 | 1.04.1      | 1.04.2             | 27 April 2022    | [5549404803804930418](https://steamdb.info/depot/1245621/history/?changeid=M:5549404803804930418)  | [5791124707785218756](https://steamdb.info/depot/1245624/history/?changeid=M:5791124707785218756) |
 | 1.05.0      | 1.05.0             | 13 June 2022     | [669913989806054276](https://steamdb.info/depot/1245621/history/?changeid=M:669913989806054276)   | [4098090331125924085](https://steamdb.info/depot/1245624/history/?changeid=M:4098090331125924085) |
 | 1.06.0      | 1.06.0             | 9 August 2022    | [7390308227620828825](https://steamdb.info/depot/1245621/history/?changeid=M:7390308227620828825)  | [3543133264392777007](https://steamdb.info/depot/1245624/history/?changeid=M:3543133264392777007) |
-|
+| 1.07.0      | 1.07.0             | 13 October 2022  | [5066567240613001448](https://steamdb.info/depot/1245621/history/?changeid=M:5066567240613001448)  | [7989360415560356133](https://steamdb.info/depot/1245624/history/?changeid=M:7989360415560356133) |
+| 1.07.0      | 1.07.1             | 25 October 2022  | [1553405179048183344](https://steamdb.info/depot/1245621/history/?changeid=M:1553405179048183344)  | [312006607626313969](https://steamdb.info/depot/1245624/history/?changeid=M:312006607626313969) |
 
