@@ -1,4 +1,4 @@
-### This changelog doesn't detect changes only for tools yet.
+### This changelog doesn't detect changes only for certain tools yet.
 
 # Contents
 * [Spells](#Spells-)
