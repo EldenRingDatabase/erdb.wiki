@@ -1,3 +1,5 @@
+>>> **WARNING**: ERDB and the generated data has undergone a lot of structural changes and parts of this article are outdated. It can still be followed to grasp the concept but don't expect snippets to work as-is. The [script to calculate the AR](https://github.com/EldenRingDatabase/erdb/blob/master/src/erdb/utils/attack_power.py) is up to date though.
+
 # Preamble
 
 ## What this article is for
@@ -8,7 +10,7 @@ Because of this, the terminology is completely different than what is found in t
 
 ## If you prefer to read code
 
-I have written a reference attack power and status effect calculator in Python you can find [here](https://github.com/EldenRingDatabase/erdb/blob/master/scripts/attack_power.py). It's commentated whenever new concepts are introduced so it should be easy to follow, but let me know otherwise. You can use it as reference to port the algorithm to your program and skip this article.
+I have written a reference attack power and status effect calculator in Python you can find [here](https://github.com/EldenRingDatabase/erdb/blob/master/src/erdb/utils/attack_power.py). It's commentated whenever new concepts are introduced so it should be easy to follow, but let me know otherwise. You can use it as reference to port the algorithm to your program and skip this article.
 
 The script's API is used like this:
 ```python
