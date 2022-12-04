@@ -8,7 +8,7 @@ This page overviews what kind of data is generated for each object and its limit
 🔵 not part of the game
 
 ### Contents
-[[Ammo](#ammo)
+[Ammo](#ammo)
 • [Armaments](#armaments)
 • [Armor](#armor)
 • [Ashes of War](#ashes-of-war)
