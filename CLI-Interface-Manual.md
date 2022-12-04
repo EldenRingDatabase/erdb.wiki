@@ -13,7 +13,7 @@ options:
 
 subcommands:
   {generate,gen,find-values,vals,calculate-ar,ar,changelog,source,map,icons,serve-api,api}
-    generate (gen)      Generates JSON data for specified tables.
+    generate (gen)      Generate JSON data for specified tables.
     find-values (vals)  Find all possible values of a field per param name.
     calculate-ar (ar)   Calculate attack power of an armament
     changelog           Create a changelog of ERDB-detectable differences
