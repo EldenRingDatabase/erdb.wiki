@@ -8,28 +8,28 @@ This page overviews what kind of data is generated for each object and its limit
 🔵 not part of the game
 
 ### Contents
-[Ammo](#ammo)
-• [Armaments](#armaments)
-• [Armor](#armor)
-• [Ashes of War](#ashes-of-war)
-• [Bolstering Materials](#bolstering-materials)
-• [Correction Attack](#correction-attack)
-• [Correction Graph](#correction-graph)
-• [Crafting Materials](#crafting-materials)
-• [Gestures](#gestures)
-• [Info](#info)
-• [Keys](#keys)
-• [Reinforcements](#reinforcements)
-• [Shop](#shop)
-• [Spells](#spells)
-• [Spirit Ashes](#spirit-ashes)
-• [Talismans](#talismans)
-• [Tools](#tools)
-• [Effects](#effects)
+[Ammo](#ammo-)
+• [Armaments](#armaments-)
+• [Armor](#armor-)
+• [Ashes of War](#ashes-of-war-)
+• [Bolstering Materials](#bolstering-materials-)
+• [Correction Attack](#correction-attack-)
+• [Correction Graph](#correction-graph-)
+• [Crafting Materials](#crafting-materials-)
+• [Gestures](#gestures-)
+• [Info](#info-)
+• [Keys](#keys-)
+• [Reinforcements](#reinforcements-)
+• [Shop](#shop-)
+• [Spells](#spells-)
+• [Spirit Ashes](#spirit-ashes-)
+• [Talismans](#talismans-)
+• [Tools](#tools-)
+• [Effects](#effects-)
 
 ***
 
-# Armaments
+# Armaments [[^]](#contents)
 
 |   | field | notes |
 | - | ----- | ----- |
@@ -72,7 +72,7 @@ This page overviews what kind of data is generated for each object and its limit
 🟢 | affinity/status_effects
 🟢 | affinity/status_effect_overlay
 
-# Armor
+# Armor [[^]](#contents)
 
 |   | field | notes |
 | - | ----- | ----- |
@@ -97,7 +97,7 @@ This page overviews what kind of data is generated for each object and its limit
 🟢 | resistances
 🟡 | effects | see limits of [Effect](#effects) generator
 
-# Ashes of War
+# Ashes of War [[^]](#contents)
 
 |   | field | notes |
 | - | ----- | ----- |
@@ -119,7 +119,7 @@ This page overviews what kind of data is generated for each object and its limit
 🟢 | possible_affinities
 🟢 | skill_id
 
-# Spirit Ashes
+# Spirit Ashes [[^]](#contents)
 
 |   | field | notes |
 | - | ----- | ----- |
@@ -144,7 +144,7 @@ This page overviews what kind of data is generated for each object and its limit
 🟢 | upgrade_material
 🟢 | upgrade_costs
 
-# Talismans
+# Talismans [[^]](#contents)
 
 |   | field | notes |
 | - | ----- | ----- |
@@ -165,7 +165,7 @@ This page overviews what kind of data is generated for each object and its limit
 🟡 | effects | see limits of [Effect](#effects) generator
 🟢 | conflicts
 
-# Effects
+# Effects [[^]](#contents)
 
 Effects are a part of Armor, Talismans, Goods, Magic and Armaments. They are generated using the same mechanism.
 
