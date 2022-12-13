@@ -51,7 +51,7 @@ Steam [_depots_](https://steamdb.info/faq/#depot) are sets of files assigned to 
 
 ### Download
 
-1. View the linked SteamDB history of each depot and much the release date to the game version.
+1. View the linked SteamDB history of each depot and match the release date to the game version.
 1. Notice the manifest ID (long number, ex. 5066567240613001448 for 1.07 content released 13 Oct 2022).
 1. Hit `Win` + `R` on your keyboard, type `steam://open/console` and hit Enter.
 1. Download both depots of desired version **one by one** by typing `download_depot 1245620 {depot ID} {manifest ID}`.\
