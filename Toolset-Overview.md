@@ -2,6 +2,12 @@ This page serves as an overview on tools related to ERDB and a brief primer on h
 
 > **NOTE**: These tools are usable but in are very early stages of development. If you're planning to use there, please let me know so I can make corrections and notify you of changes, if any.
 
+### Table of Contents
+* ERDB CLI
+* REST API
+* Image storage
+* Generated wiki pages
+
 # ERDB (CLI)
 
 The ERDB CLI tool is the application that ties everything together and generates data for other tools found on this page. Its in-dept overview is available in the [README](https://github.com/EldenRingDatabase/erdb/blob/master/README.md).
@@ -50,3 +56,18 @@ Non-textual data is hosted using Cloudflare's image serving platform. This inclu
 ### Future considerations
 * Endpoint will be aliased to `assets.erdb.wiki`.
 * Maps will be available under `maps/` location.
+
+# ERDB Wikipedia
+
+More user- than application-oriented tool. It uses data created by ERDB to generate a human-readable Wikipedia website. As of now, it is a heavy WIP, but a previous can be accessed [here](https://eldenringdatabase.github.io/html/items/armaments/).
+
+**One of the main goals of this project is to allow users to generate their personal Wikipedia of ELDEN RING, no matter how modded it is (item randomizer, param randomizer, balance overhaul, etc...)**
+
+### Future considerations
+* Complete all the tables, of course.
+* Find out a good style, maybe similar to ER menus.
+* AR calculator for every armament page.
+* Armament browser and comparison page.
+* Effect-based item lookup.
+* Links to various tools created by the community.
+* Plenty of other ideas.
