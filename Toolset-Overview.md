@@ -1,6 +1,6 @@
 This page serves as an overview on tools related to ERDB and a brief primer on how to use them. In short, it is a collection of tools that allow applications an easy access to various, up-to-date data of ELDEN RING.
 
-> **NOTE**: These tools are usable but in very early stages of development. If you're planning to use there, please let me know so I can make corrections and notify you of changes, if any.
+> **NOTE**: These tools are usable but in are very early stages of development. If you're planning to use there, please let me know so I can make corrections and notify you of changes, if any.
 
 # ERDB (CLI)
 
@@ -12,8 +12,9 @@ Accessible under https://api.erdb.wiki, it provides the endpoints that applicati
 
 The full docs are available under either https://api.erdb.wiki/v1/docs (interactive), or https://api.erdb.wiki/v1/redoc (non-interactive, but better UI).
 
-### Couple of various info
 * This API is properly versioned, but, for the time being, only `v1` will be used.
+* Each item is split into a separate _table_ (as I began to call them) outlined in the docs (ex. `armaments`, `tools`).
+* _Tables_ don't **exactly** correspond to ELDEN RING game params (ex. `armaments` vs `ParamEquipWeapon`), they're separated by my own logic.
 * Endpoints store information for any game version, but `latest` can be requested instead (as of 29.12.22: `latest` == `1.08.1`).
 * `latest` will also be accessed the fastest because it's cached.
 * Version needs to be in a full syntax, as specified by the docs (ex. `1.08.0` instead of `1.08`).
@@ -26,5 +27,25 @@ The full docs are available under either https://api.erdb.wiki/v1/docs (interact
 * AR calculator endpoint (by armament, armament+affinity, armament+level, armament+affinity+level).
 * ID lookups: currently items are available under their name only.
 
-# Asset storage
+Thank you [Emilia / sovietspaceship](https://nyasu.business/) for hosting the API.
 
+# Image storage
+
+Non-textual data is hosted using Cloudflare's image serving platform. This includes highest quality icons for all items in the game. In the future it will contain maps as well. **For now**, available under https://assets.erdb.workers.dev/.
+
+* Each image has a special ID making up its path, which specifies what it is (`icons/`), what table it belongs to and the ER-based icon ID itself.
+* At the end of said path, you can specify one of 4 qualities:
+  * `high` (1024x1024),
+  * `low` (512x512),
+  * `menu` (192x192),
+  * `icon` (32x32).
+* Decision to use icon IDs instead of item names was difficult, but ultimately it is easier for look-ups when multiple items share the same ID.
+
+
+### Examples
+* https://assets.erdb.workers.dev/icons/armaments/10000/menu
+* https://assets.erdb.workers.dev/icons/tools/163/high
+
+### Future considerations
+* Endpoint will be aliased to `assets.erdb.wiki`.
+* Maps will be available under `maps/` location.
