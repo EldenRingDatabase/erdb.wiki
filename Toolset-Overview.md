@@ -22,7 +22,7 @@ The full docs are available under either https://api.erdb.wiki/v1/docs (interact
 * Each item is split into a separate _table_ (as I began to call them) outlined in the docs (ex. `armaments`, `tools`).
 * _Tables_ don't **exactly** correspond to ELDEN RING game params (ex. `armaments` vs `ParamEquipWeapon`), they're separated by my own logic.
 * Endpoints store information for any game version, but `latest` can be requested instead (as of 29.12.22: `latest` == `1.08.1`).
-* `latest` will also be accessed the fastest because it's cached.
+* Consecutive accesses are cached, `latest` is always cached.
 * Version needs to be in a full syntax, as specified by the docs (ex. `1.08.0` instead of `1.08`).
 
 ### Examples
