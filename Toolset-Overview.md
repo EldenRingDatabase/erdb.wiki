@@ -40,7 +40,8 @@ Non-textual data is hosted using Cloudflare's image serving platform. This inclu
   * `menu` (192x192),
   * `icon` (32x32).
 * Decision to use icon IDs instead of item names was difficult, but ultimately it is easier for look-ups when multiple items share the same ID.
-
+* Icon IDs can be found under `icon` property for every table in the ERDB API which does have an icon.
+* Armor table also has `icon_fem` which is used for female versions of the icon, `icon` is always male and they differ in very few instances.
 
 ### Examples
 * https://assets.erdb.workers.dev/icons/armaments/10000/menu
