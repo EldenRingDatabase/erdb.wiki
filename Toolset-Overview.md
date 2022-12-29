@@ -70,4 +70,4 @@ More user- than application-oriented tool. It uses data created by ERDB to gener
 * Armament browser and comparison page.
 * Effect-based item lookup.
 * Links to various tools created by the community.
-* Plenty of other ideas.
+* Plenty of other ideas, but **please create an issue if you have a request**!
