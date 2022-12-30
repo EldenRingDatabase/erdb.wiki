@@ -59,7 +59,7 @@ Non-textual data is hosted using Cloudflare's image serving platform. This inclu
 
 # ERDB Wikipedia
 
-More user- than application-oriented tool. It uses data created by ERDB to generate a human-readable Wikipedia website. As of now, it is a heavy WIP, but a previous can be accessed [here](https://eldenringdatabase.github.io/html/items/armaments/).
+More user- than application-oriented tool. It uses data created by ERDB to generate a human-readable Wikipedia website. As of now, it is a heavy WIP, but a preview can be accessed [here](https://eldenringdatabase.github.io/html/items/armaments/).
 
 **One of the main goals of this project is to allow users to generate their personal Wikipedia of ELDEN RING, no matter how modded it is (item randomizer, param randomizer, balance overhaul, etc...)**
 
