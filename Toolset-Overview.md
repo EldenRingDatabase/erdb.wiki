@@ -1,6 +1,6 @@
 This page serves as an overview on tools related to ERDB and a brief primer on how to use them. In short, it is a collection of tools that allow applications an easy access to various, up-to-date data of ELDEN RING.
 
-> **NOTE**: These tools are usable but in are very early stages of development. If you're planning to use there, please let me know so I can make corrections and notify you of changes, if any.
+> **NOTE**: These tools are usable but in are very early stages of development. If you're planning to use them, please let me know so I can make corrections and notify you of changes, if any.
 
 ### Table of Contents
 * ERDB CLI
