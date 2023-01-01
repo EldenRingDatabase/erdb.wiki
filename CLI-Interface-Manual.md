@@ -3,7 +3,7 @@ ERDB can be installed with pip and called from the CLI via `python -m erdb` or j
 ### erdb
 ```
 usage: erdb [-h]
-            {generate,gen,find-values,vals,calculate-ar,ar,changelog,source,map,icons,serve-api,api}
+            {generate,gen,find-values,vals,calculate-ar,ar,changelog,source,map,icons,serve-api,api,generate-wiki,wiki}
             ...
 
 Interface for ERDB operations.
@@ -12,7 +12,7 @@ options:
   -h, --help            show this help message and exit
 
 subcommands:
-  {generate,gen,find-values,vals,calculate-ar,ar,changelog,source,map,icons,serve-api,api}
+  {generate,gen,find-values,vals,calculate-ar,ar,changelog,source,map,icons,serve-api,api,generate-wiki,wiki}
     generate (gen)      Generate JSON data for specified tables.
     find-values (vals)  Find all possible values of a field per param name.
     calculate-ar (ar)   Calculate attack power of an armament
@@ -25,6 +25,8 @@ subcommands:
     icons               Extract item images from an UXM-unpacked ELDEN RING
                         installation (Windows only).
     serve-api (api)     Begin serving the API web server.
+    generate-wiki (wiki)
+                        Generate a static Wikipedia website.
 ```
 
 ### erdb generate
@@ -48,8 +50,8 @@ options:
   -h, --help            show this help message and exit
   --gamedata GAMEDATA [GAMEDATA ...], -g GAMEDATA [GAMEDATA ...]
                         Game version range to source the data from.
-  --minimize            Output minimized JSON when generating data.
-  --out OUT, -o OUT     Optional output path.
+  --minimize            Output minimized text file when generating data.
+  --out OUT, -o OUT     Optional output file path.
 
 [EXAMPLE] Generate Armor data only for version 1.07.0
 $ erdb gen armor --gamedata only 1.07.0
@@ -223,8 +225,8 @@ usage: erdb icons [-h] [--size [1-1024]] [--file-format FILE_FORMAT]
                   --game-dir GAME_DIR
                   [--ignore-checksum | --no-ignore-checksum]
                   [--keep-cache | --no-keep-cache] [--out OUT]
-                  {all,talismans,crafting-materials,armaments,bolstering-materials,shop,tools,spirit-ashes,keys,ammo,ashes-of-war,info,spells,armor,gestures}
-                  [{all,talismans,crafting-materials,armaments,bolstering-materials,shop,tools,spirit-ashes,keys,ammo,ashes-of-war,info,spells,armor,gestures} ...]
+                  {all,spells,keys,ammo,spirit-ashes,tools,talismans,armor,bolstering-materials,crafting-materials,gestures,shop,armaments,ashes-of-war,info}
+                  [{all,spells,keys,ammo,spirit-ashes,tools,talismans,armor,bolstering-materials,crafting-materials,gestures,shop,armaments,ashes-of-war,info} ...]
 
 Parse an UXM-unpacked installation of ELDEN RING and extract the item
 icons. Accepts list of tables similar to `erdb generate` but only ones
@@ -235,7 +237,7 @@ them in a custom way and provide a specific extension to automatically
 format images to.
 
 positional arguments:
-  {all,talismans,crafting-materials,armaments,bolstering-materials,shop,tools,spirit-ashes,keys,ammo,ashes-of-war,info,spells,armor,gestures}
+  {all,spells,keys,ammo,spirit-ashes,tools,talismans,armor,bolstering-materials,crafting-materials,gestures,shop,armaments,ashes-of-war,info}
                         Specify item types to export images for.
 
 options:
@@ -255,13 +257,17 @@ options:
                         Ignore MD5 verification of thirdparty tools.
   --keep-cache, --no-keep-cache
                         Keep the unpacked files, if any.
-  --out OUT, -o OUT     Optional output path.
+  --out OUT, -o OUT     Optional output in standard URI syntax, can be a
+                        regular file/directory path.
 
 [EXAMPLE] Extract icons for tools and keys in specific file names and as ICO format
 $ erdb icons tools keys --game-dir "/path/to/ELDEN RING/Game" --file-format "{icon_id} - {name}.ico"
 
-[EXAMPLE] Extract all icons in a small file size
+[EXAMPLE] Extract all icons in small file size
 $ erdb icons all --game-dir "/path/to/ELDEN RING/Game" --size 128
+
+[EXAMPLE] Extract all icons and upload them to a Cloudflare image hosting instance
+$ erdb icons all --game-dir "/path/to/ELDEN RING/Game" --out "https://account_id:api_token@" --file-format "icons/{table}/{icon_id}"
 ```
 
 ### erdb serve-api
@@ -285,4 +291,32 @@ options:
 
 [EXAMPLE] Serve the REST API on port 8080 and pracache all the tables
 $ erdb serve-api --port 8080 --precache
+```
+
+### erdb generate-wiki
+```
+usage: erdb generate-wiki [-h] [--uikit-version UIKIT_VERSION] --data-path
+                          DATA_PATH [--minimize] [--out OUT]
+
+Fetch generated ERDB data and create static Wikipedia pages using
+predefined Jinja2 templates. Powered using the UIkit3 CSS framework,
+which is automatically downloaded if not found at the destination. Use
+`--ukit-version` to override which version will be downloaded instead
+of an internally defined one.
+
+options:
+  -h, --help            show this help message and exit
+  --uikit-version UIKIT_VERSION
+                        UIkit version to override, defaults to internal,
+                        frozen-on value.
+  --data-path DATA_PATH
+                        Location of the ERDB-generated data.
+  --minimize            Output minimized text file when generating data.
+  --out OUT, -o OUT     Optional output file path.
+
+[EXAMPLE] Generate wiki pages for 1.08.1 data at a specified location
+$ erdb generate-wiki --data-path ./1.08.1/ --out ../wiki-location/
+
+[EXAMPLE] Generate wiki pages for 1.08.1 using explicitly-provided version of UIkit
+$ erdb generate-wiki --data-path ./1.08.1/ --uikit-version 3.15.18
 ```
