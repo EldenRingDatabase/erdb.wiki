@@ -295,19 +295,24 @@ $ erdb serve-api --port 8080 --precache
 
 ### erdb generate-wiki
 ```
-usage: erdb generate-wiki [-h] [--uikit-version UIKIT_VERSION] --data-path
+usage: erdb generate-wiki [-h] [--uikit-version UIKIT_VERSION]
+                          [--pyscript-version PYSCRIPT_VERSION] --data-path
                           DATA_PATH [--minimize] [--out OUT]
 
 Fetch generated ERDB data and create static Wikipedia pages using
-predefined Jinja2 templates. Powered using the UIkit3 CSS framework,
-which is automatically downloaded if not found at the destination. Use
-`--ukit-version` to override which version will be downloaded instead
-of an internally defined one.
+predefined Jinja2 templates. Powered using the UIkit3 CSS framework
+and pyscript library, which are automatically downloaded if not found
+at the destination. Use `--ukit-version` and `--pyscript-version` to
+override which version will be downloaded instead of an internally
+defined one.
 
 options:
   -h, --help            show this help message and exit
   --uikit-version UIKIT_VERSION
                         UIkit version to override, defaults to internal,
+                        frozen-on value.
+  --pyscript-version PYSCRIPT_VERSION
+                        pyscript version to override, defaults to internal,
                         frozen-on value.
   --data-path DATA_PATH
                         Location of the ERDB-generated data.
@@ -317,6 +322,6 @@ options:
 [EXAMPLE] Generate wiki pages for 1.08.1 data at a specified location
 $ erdb generate-wiki --data-path ./1.08.1/ --out ../wiki-location/
 
-[EXAMPLE] Generate wiki pages for 1.08.1 using explicitly-provided version of UIkit
-$ erdb generate-wiki --data-path ./1.08.1/ --uikit-version 3.15.18
+[EXAMPLE] Generate wiki pages for 1.08.1 using explicitly-provided version of UIkit and pyscript
+$ erdb generate-wiki --data-path ./1.08.1/ --uikit-version 3.15.18 --pyscript-version 2022.12.1
 ```
