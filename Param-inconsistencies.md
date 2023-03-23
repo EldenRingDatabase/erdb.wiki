@@ -11,8 +11,8 @@ This page documents all (that I know of) instances of inconsistencies in the off
 | item | fixed in | problem | solution |
 | ---- | ------ | ------- | -------- |
 | [Cold Antspur Rapier](#Cold-Antspur-Rapier) | 1.09 | Scarlet Rot buildup is 0 from +6 and higher | swap values in fields `spEffectBehaviorId0` (107500 in 1.07) and `spEffectBehaviorId1` (6600 in 1.07) |
-| [Cold Serpentbone Blade](#Cold-Serpentbone-Blade)* | 1.09 | Poison buildup is 0 from +6 and higher | swap values in fields `spEffectBehaviorId0` (107500 in 1.07) and `spEffectBehaviorId1` (6510 in 1.07) |
-| [Blood Rotten Greataxe](#Blood-Rotten-Greataxe) | - | Scarlet Rot buildup is 0 from +3 and higher | swap values in fields `spEffectBehaviorId0` (6603 in 1.07) and `spEffectBehaviorId1` (105200 in 1.07) |
+| [Cold Serpentbone Blade](#Cold-Serpentbone-Blade)* | - | Poison buildup is 0 from +6 and higher | swap values in fields `spEffectBehaviorId0` (107500 in 1.07) and `spEffectBehaviorId1` (6510 in 1.07) |
+| [Blood Rotten Greataxe](#Blood-Rotten-Greataxe) | 1.09 | Scarlet Rot buildup is 0 from +3 and higher | swap values in fields `spEffectBehaviorId0` (6603 in 1.07) and `spEffectBehaviorId1` (105200 in 1.07) |
 | [Perfumer Robe (Altered)](#Perfumer-Robe-Altered) | - | Sleep and Madness resistances differ | change field `resistSleep` (63 in 1.07) to match `resistMadness` (57 in 1.07) |
 | [Mask of Confidence](#Mask-of-Confidence) | - | Hemorrhage and Frost resistances differ | change field `resistFreeze` (10 in 1.07) to match `resistBlood` (11 in 1.07) |
 | [Rock Blaster](#Rock-Blaster) | - | held FP consumption differs from one shown in the menu | change field `mp_charge` (4 in 1.07) to match `consumeLoopMP_forMenu` (5 in 1.07), or other way around |
